@@ -1,0 +1,407 @@
+/* ==========================================================================
+   Hotel LN Courtyard — Pure CSS Editorial Animations
+   Compositor-only (transform, opacity, clip-path), zero frameworks.
+   ========================================================================== */
+
+/* --------------------------------------------------------------------------
+   1. Top Reading Scroll Progress Bar
+   -------------------------------------------------------------------------- */
+.scroll-progress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 3px;
+  z-index: 250;
+  pointer-events: none;
+  background: transparent;
+}
+
+.scroll-progress__bar {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, var(--color-amber) 0%, var(--color-champagne) 100%);
+  transform-origin: left center;
+  transform: scaleX(0);
+  will-change: transform;
+}
+
+/* --------------------------------------------------------------------------
+   2. Page-Load Four-Corner Frame Entrance & Hero Ambient Drift
+   -------------------------------------------------------------------------- */
+@keyframes cornerFadeInLeft {
+  from {
+    opacity: 0;
+    transform: translate3d(-20px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cornerFadeInRight {
+  from {
+    opacity: 0;
+    transform: translate3d(20px, 0, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes cornerFadeInDown {
+  from {
+    opacity: 0;
+    transform: translate3d(-50%, -14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+@keyframes heroCurtainUp {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 36px, 0);
+    clip-path: inset(0 0 100% 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    clip-path: inset(0 0 0 0);
+  }
+}
+
+@keyframes heroSideFloat {
+  0%, 100% {
+    transform: translate3d(0, -50%, 0);
+  }
+  50% {
+    transform: translate3d(0, calc(-50% - 7px), 0);
+  }
+}
+
+.frame-top-left,
+.frame-bottom-left {
+  animation: cornerFadeInLeft 750ms var(--ease-editorial) 180ms both;
+}
+
+.frame-top-right,
+.frame-bottom-right {
+  animation: cornerFadeInRight 750ms var(--ease-editorial) 180ms both;
+}
+
+.frame-top-center {
+  animation: cornerFadeInDown 750ms var(--ease-editorial) 100ms both;
+}
+
+.hero__title {
+  animation: heroCurtainUp 950ms var(--ease-editorial) 140ms both;
+}
+
+.hero__side-note {
+  animation: heroSideFloat 5.5s ease-in-out infinite;
+}
+
+.hero__side-note:hover {
+  animation-play-state: paused;
+}
+
+/* --------------------------------------------------------------------------
+   3. Seamless Editorial Hospitality Marquee Strip
+   -------------------------------------------------------------------------- */
+.editorial-marquee {
+  position: relative;
+  overflow: hidden;
+  background-color: var(--color-charcoal);
+  color: var(--color-cream);
+  border-top: 1px solid rgba(226, 217, 198, 0.14);
+  border-bottom: 1px solid rgba(226, 217, 198, 0.14);
+  padding-block: 1rem;
+  user-select: none;
+}
+
+.editorial-marquee__track {
+  display: flex;
+  width: max-content;
+  will-change: transform;
+  animation: marqueeGlide 34s linear infinite;
+}
+
+.editorial-marquee:hover .editorial-marquee__track,
+.editorial-marquee:focus-within .editorial-marquee__track {
+  animation-play-state: paused;
+}
+
+.editorial-marquee__group {
+  display: flex;
+  align-items: center;
+  gap: 2.25rem;
+  padding-right: 2.25rem;
+  flex-shrink: 0;
+}
+
+.editorial-marquee__item {
+  font-family: var(--font-sans);
+  font-size: 0.78rem;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  white-space: nowrap;
+  color: var(--color-cream);
+}
+
+.editorial-marquee__sep {
+  color: var(--color-amber);
+  font-size: 0.9rem;
+}
+
+@keyframes marqueeGlide {
+  from {
+    transform: translate3d(0, 0, 0);
+  }
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* --------------------------------------------------------------------------
+   4. Clip-Path Image Curtain Reveals & Staggered Attraction Rows
+   -------------------------------------------------------------------------- */
+.reveal-curtain {
+  clip-path: inset(10% 0 10% 0);
+  opacity: 0;
+  transform: translate3d(0, 24px, 0) scale(0.985);
+  transition: clip-path 820ms var(--ease-editorial),
+              opacity 720ms var(--ease-editorial),
+              transform 820ms var(--ease-editorial);
+  will-change: clip-path, transform, opacity;
+}
+
+.reveal-curtain.is-visible {
+  clip-path: inset(0 0 0 0);
+  opacity: 1;
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+.attraction-row {
+  opacity: 0;
+  transform: translate3d(-18px, 0, 0);
+  transition: opacity 600ms var(--ease-editorial),
+              transform 600ms var(--ease-editorial),
+              background-color var(--dur-fast) var(--ease-editorial);
+}
+
+.attraction-row.is-visible {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.attraction-row:hover {
+  transform: translate3d(6px, 0, 0);
+}
+
+/* --------------------------------------------------------------------------
+   5. Full-Screen Menu Drawer Staggered Link Cascade
+   -------------------------------------------------------------------------- */
+.menu-drawer .menu-drawer__link {
+  opacity: 0;
+  transform: translate3d(0, 22px, 0);
+  transition: opacity 420ms var(--ease-editorial),
+              transform 420ms var(--ease-editorial),
+              color var(--dur-fast) var(--ease-editorial);
+}
+
+.menu-drawer.is-open .menu-drawer__link {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+.menu-drawer.is-open .menu-drawer__link:nth-child(1) { transition-delay: 70ms; }
+.menu-drawer.is-open .menu-drawer__link:nth-child(2) { transition-delay: 120ms; }
+.menu-drawer.is-open .menu-drawer__link:nth-child(3) { transition-delay: 170ms; }
+.menu-drawer.is-open .menu-drawer__link:nth-child(4) { transition-delay: 220ms; }
+.menu-drawer.is-open .menu-drawer__link:nth-child(5) { transition-delay: 270ms; }
+.menu-drawer.is-open .menu-drawer__link:nth-child(6) { transition-delay: 320ms; }
+
+.menu-drawer.is-open .menu-drawer__link:hover {
+  transition-delay: 0ms;
+  transform: translate3d(12px, 0, 0);
+}
+
+/* --------------------------------------------------------------------------
+   6. Tab Panel Crossfade, Gallery Filter Pop & Carousel Slide Hover
+   -------------------------------------------------------------------------- */
+@keyframes panelRiseIn {
+  from {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  to {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.panel-animate-in {
+  animation: panelRiseIn 360ms var(--ease-editorial) both;
+}
+
+.editorial-slide {
+  transition: transform 380ms var(--ease-editorial),
+              border-color 320ms var(--ease-editorial),
+              box-shadow 380ms var(--ease-editorial);
+}
+
+.editorial-slide:hover {
+  transform: translate3d(0, -6px, 0);
+  border-color: rgba(197, 160, 89, 0.55);
+  box-shadow: 0 22px 44px rgba(0, 0, 0, 0.28);
+}
+
+.carousel-track.is-dragging {
+  cursor: grabbing;
+  scroll-snap-type: none;
+  user-select: none;
+}
+
+.carousel-track {
+  cursor: grab;
+}
+
+/* --------------------------------------------------------------------------
+   7. Tactile Button Sheen & Floating WhatsApp Gentle Ripple
+   -------------------------------------------------------------------------- */
+.btn--primary,
+.btn--dark {
+  position: relative;
+  overflow: hidden;
+}
+
+.btn--primary::before,
+.btn--dark::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(110deg, transparent 20%, rgba(255, 255, 255, 0.26) 50%, transparent 80%);
+  transform: translate3d(-120%, 0, 0);
+  transition: transform 620ms var(--ease-editorial);
+  pointer-events: none;
+}
+
+.btn--primary:hover::before,
+.btn--dark:hover::before {
+  transform: translate3d(120%, 0, 0);
+}
+
+@keyframes whatsappRipple {
+  0% {
+    transform: scale(1);
+    opacity: 0.48;
+  }
+  70%, 100% {
+    transform: scale(1.48);
+    opacity: 0;
+  }
+}
+
+.floating-whatsapp::after {
+  content: '';
+  position: absolute;
+  inset: -2px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--color-amber);
+  pointer-events: none;
+  animation: whatsappRipple 3.6s cubic-bezier(0.16, 1, 0.3, 1) infinite;
+}
+
+/* --------------------------------------------------------------------------
+   8. Modal & Lightbox Spring Scale Entrance
+   -------------------------------------------------------------------------- */
+.modal-dialog,
+.lightbox__dialog {
+  transform: translate3d(0, 22px, 0) scale(0.96);
+  transition: transform 380ms var(--ease-editorial);
+}
+
+.modal-backdrop.is-open .modal-dialog,
+.lightbox.is-open .lightbox__dialog {
+  transform: translate3d(0, 0, 0) scale(1);
+}
+
+/* --------------------------------------------------------------------------
+   9. Subtle Editorial Pointer Ring (Desktop Fine Pointer Only)
+   -------------------------------------------------------------------------- */
+.editorial-cursor {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 28px;
+  height: 28px;
+  margin-left: -14px;
+  margin-top: -14px;
+  border-radius: 9999px;
+  border: 1.5px solid var(--color-amber);
+  background: rgba(197, 160, 89, 0.08);
+  pointer-events: none;
+  z-index: 400;
+  opacity: 0;
+  will-change: transform, opacity;
+  transition: width 220ms var(--ease-editorial),
+              height 220ms var(--ease-editorial),
+              margin 220ms var(--ease-editorial),
+              background-color 220ms var(--ease-editorial),
+              border-color 220ms var(--ease-editorial),
+              opacity 220ms ease;
+}
+
+.editorial-cursor.is-visible {
+  opacity: 0.9;
+}
+
+.editorial-cursor.is-hovering {
+  width: 48px;
+  height: 48px;
+  margin-left: -24px;
+  margin-top: -24px;
+  background: rgba(197, 160, 89, 0.16);
+  border-color: var(--color-champagne);
+}
+
+@media (hover: none), (pointer: coarse), (max-width: 960px) {
+  .editorial-cursor {
+    display: none;
+  }
+}
+
+/* --------------------------------------------------------------------------
+   10. Reduced Motion Override
+   -------------------------------------------------------------------------- */
+@media (prefers-reduced-motion: reduce) {
+  .editorial-marquee__track,
+  .hero__side-note,
+  .floating-whatsapp::after,
+  .hero__title,
+  .frame-top-left,
+  .frame-top-right,
+  .frame-top-center,
+  .frame-bottom-left,
+  .frame-bottom-right {
+    animation: none !important;
+  }
+
+  .reveal-curtain,
+  .attraction-row,
+  .menu-drawer .menu-drawer__link {
+    opacity: 1 !important;
+    transform: none !important;
+    clip-path: none !important;
+  }
+
+  .editorial-cursor {
+    display: none !important;
+  }
+}

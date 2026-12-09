@@ -1,0 +1,96 @@
+/* ==========================================================================
+   Hotel LN Courtyard, Ajmer — Luxury Hospitality Design Tokens
+   Palette: Alabaster Ivory, Nocturnal Espresso, Royal Ajmer Garnet & Champagne Gold
+   Typography: Cormorant Garamond (Luxury Display Serif) + Manrope (Refined Sans)
+   ========================================================================== */
+
+:root {
+  /* Core Luxury Hospitality Palette (60% Ivory / 30% Espresso & Garnet / 10% Gold) */
+  --color-obsidian: #0E0D0C;
+  --color-obsidian-soft: #171513;
+  --color-charcoal: #1E1B18;
+  --color-charcoal-deep: #141210;
+  --color-ink-muted: #575049;
+
+  /* Luminous Alabaster & Travertine Neutral Surfaces */
+  --color-cream: #F8F5EF;
+  --color-cream-light: #FFFFFF;
+  --color-cream-paper: #FDFBF7;
+  --color-sand: #ECE5D8;
+
+  /* Metallic Gold & Royal Ajmer Garnet Accents */
+  --color-amber: #C5A059;
+  --color-amber-deep: #8C6A2B;
+  --color-terracotta: #3A161E;
+  --color-terracotta-deep: #290F15;
+  --color-blush: #E6C994;
+  --color-champagne: #DFC38B;
+
+  /* Semantic & Direct Concierge Colors */
+  --color-whatsapp: #1B5E3A;
+  --color-error: #991B1B;
+  --color-error-soft: #FEF2F2;
+  --color-success: #14532D;
+  --color-success-soft: #F0FDF4;
+
+  /* Hairlines & Architectural Borders */
+  --border-on-light: rgba(30, 27, 24, 0.12);
+  --border-on-dark: rgba(248, 245, 239, 0.16);
+  --border-on-amber: rgba(30, 27, 24, 0.14);
+
+  /* Luxury Typography */
+  --font-display: 'Cormorant Garamond', Georgia, 'Times New Roman', serif;
+  --font-sans: 'Manrope', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+
+  /* Editorial Type Scale (calibrated for Cormorant Garamond optical poise) */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-md: 1.075rem;
+  --text-lg: clamp(1.35rem, 2vw, 1.65rem);
+  --text-xl: clamp(1.75rem, 2.8vw, 2.35rem);
+  --text-2xl: clamp(2.35rem, 4.4vw, 3.85rem);
+  --text-3xl: clamp(2.65rem, 5.2vw, 4.5rem);
+  --text-hero: clamp(3.15rem, 6.8vw, 6.1rem);
+
+  /* Spacing Scale */
+  --space-1: 0.5rem;
+  --space-2: 1rem;
+  --space-3: 1.5rem;
+  --space-4: 2rem;
+  --space-5: 3rem;
+  --space-6: 4.25rem;
+  --space-7: 5.5rem;
+  --space-8: clamp(4.75rem, 8.5vw, 8.25rem);
+
+  /* Layout Constraints */
+  --container-max: 1120px;
+  --container-narrow: 780px;
+  --gutter: clamp(1.25rem, 3.5vw, 2.75rem);
+  --frame-inset: 24px;
+
+  /* Radii */
+  --radius-sharp: 2px;
+  --radius-sm: 4px;
+  --radius-md: 10px;
+  --radius-round: 9999px;
+
+  /* Subtle Architectural Elevation */
+  --shadow-frame: 0 24px 52px rgba(14, 13, 12, 0.22), 0 4px 16px rgba(14, 13, 12, 0.12);
+  --shadow-card: 0 14px 36px rgba(14, 13, 12, 0.08);
+  --shadow-float: 0 12px 30px rgba(14, 13, 12, 0.34);
+
+  /* Motion */
+  --ease-editorial: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-fast: 180ms;
+  --dur-base: 320ms;
+  --dur-slow: 680ms;
+
+  /* Z-Index Layers */
+  --z-base: 1;
+  --z-collage: 10;
+  --z-frame: 100;
+  --z-float: 110;
+  --z-drawer: 200;
+  --z-modal: 300;
+}

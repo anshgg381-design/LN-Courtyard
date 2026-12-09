@@ -1,0 +1,6 @@
+{
+  "name": "Hotel LN Courtyard — Ajmer",
+  "description": "4-star modern hospitality, deluxe rooms, rooftop restaurant & bar, and private celebrations near Ana Sagar Lake in Shastri Nagar, Ajmer.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
